@@ -178,5 +178,15 @@
     "url": "certificados/claude-academy-badge-claude-code-in-action.pdf",
     "previewUrl": "certificados/claude-academy-badge-claude-code-in-action.preview.png",
     "isPdf": true
+  },
+  {
+    "name": "Deloitte-Cyber-Job-Simulation.pdf",
+    "title": "Deloitte Cyber Job Simulation",
+    "issuer": "",
+    "hours": "",
+    "category": "gestao",
+    "url": "certificados/Deloitte-Cyber-Job-Simulation.pdf",
+    "previewUrl": "certificados/Deloitte-Cyber-Job-Simulation.preview.png",
+    "isPdf": true
   }
 ]
