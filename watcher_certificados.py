@@ -62,7 +62,7 @@ CATEGORY_KEYWORDS = {
         "java", "web", "dev", "codigo", "ia", "inteligencia", "claude", "antigravity",
         "llm", "agent",
     ],
-    "infra": ["ciberseguran", "sharepoint", "redes", "suporte", "infra", "cisco", "linux", "cloud", "aws", "azure"],
+    "infra": ["ciberseguran", "cyber", "sharepoint", "redes", "suporte", "infra", "cisco", "linux", "cloud", "aws", "azure"],
 }
 
 
@@ -77,6 +77,9 @@ def slugify(name: str) -> str:
     if lower.endswith(".preview.webp"):
         base = name[:-13]
         ext = ".preview.webp"
+    elif lower.endswith(".preview.jpg"):
+        base = name[:-12]
+        ext = ".preview.jpg"
     elif lower.endswith(".preview.png"):
         base = name[:-12]
         ext = ".preview.png"
@@ -126,9 +129,10 @@ def generate_preview_webp(pdf_path: Path, log_fn=print, overwrite: bool = False)
 
     preview_name = f"{pdf_path.stem}.preview.webp"
     preview_path = pdf_path.parent / preview_name
+    preview_jpg = pdf_path.parent / f"{pdf_path.stem}.preview.jpg"
 
-    if preview_path.exists() and not overwrite:
-        return preview_path
+    if not overwrite and (preview_path.exists() or preview_jpg.exists()):
+        return preview_path if preview_path.exists() else preview_jpg
 
     try:
         with fitz.open(str(pdf_path)) as doc:
@@ -228,10 +232,13 @@ def update_manifest(log_fn=print) -> None:
         pdf = pdfs_by_name[slug_name]
         slug_stem = pdf.stem
         preview_webp = CERTS_DIR / f"{slug_stem}.preview.webp"
+        preview_jpg = CERTS_DIR / f"{slug_stem}.preview.jpg"
         preview_png = CERTS_DIR / f"{slug_stem}.preview.png"
 
         if preview_webp.exists():
             preview_url = f"certificados/{preview_webp.name}"
+        elif preview_jpg.exists():
+            preview_url = f"certificados/{preview_jpg.name}"
         elif preview_png.exists():
             preview_url = f"certificados/{preview_png.name}"
         else:
