@@ -156,7 +156,7 @@
     "hours": "",
     "category": "dev",
     "url": "certificados/claude-academy-badge-claude-101.pdf",
-    "previewUrl": "",
+    "previewUrl": "certificados/claude-academy-badge-claude-101.preview.webp",
     "isPdf": true
   },
   {
@@ -166,7 +166,7 @@
     "hours": "",
     "category": "dev",
     "url": "certificados/claude-academy-badge-ai-capabilities-and-limitations.pdf",
-    "previewUrl": "",
+    "previewUrl": "certificados/claude-academy-badge-ai-capabilities-and-limitations.preview.webp",
     "isPdf": true
   },
   {
@@ -176,7 +176,7 @@
     "hours": "",
     "category": "dev",
     "url": "certificados/claude-academy-badge-claude-code-in-action.pdf",
-    "previewUrl": "",
+    "previewUrl": "certificados/claude-academy-badge-claude-code-in-action.preview.webp",
     "isPdf": true
   },
   {
@@ -186,7 +186,7 @@
     "hours": "",
     "category": "infra",
     "url": "certificados/Deloitte-Cyber-Job-Simulation.pdf",
-    "previewUrl": "",
+    "previewUrl": "certificados/Deloitte-Cyber-Job-Simulation.preview.webp",
     "isPdf": true
   }
 ]
